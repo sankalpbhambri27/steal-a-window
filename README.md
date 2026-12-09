@@ -70,9 +70,18 @@ In the last run in Studio with 2 players, all 52 checks passed. An earlier run f
 
 ## Built with Claude
 
-I designed the game and directed the build. I used Claude (Anthropic) as a pair programmer to generate code, debug in Roblox Studio and write the test suite. I decided the game's features, reviewed the changes and ran all testing in Studio and on the published game.
+This game was a collaboration between me, my son and Claude (Anthropic), working as a pair programmer.
 
-[TODO: add specifics, such as which parts you designed or wrote yourself, design decisions you made, and what you changed after reviewing Claude's output.]
+- **Game design (my son):** the concept and the core ideas. That includes the window types and their names, the six rarity areas from Common to Eternal, the base lock, the bat for stopping thieves, the two game-pass windows and their prices, and the idea for the thumbnail.
+- **Direction and verification (me):** I turned those ideas into requirements, set up and ran every playtest in Roblox Studio, read the server Output and screenshots to report problems, and decided what to fix before shipping. Before publishing, I asked for a full review and an automated test suite. I also handled publishing: the Creator Hub setup, the content-maturity questionnaire and account security.
+- **Implementation (Claude):** Claude wrote the Luau game script and the test runner, generated the thumbnail, icon and game-pass images, and diagnosed bugs from the Output logs and screenshots I sent.
+
+Issues we found and fixed along the way:
+
+- **Found in code review before publishing:** there was no persistence, so DataStore saving was added with a guard against overwriting saves. A player whose character was removed without dying could be stuck "carrying" a window forever. A base's lock state carried over to its next owner.
+- **Found by the test suite:** the server accepted a steal of a game-pass window that it should have refused, even though the prompt was hidden. That rule is now enforced on the server, and a test covers it.
+- **Found in playtests:** emoji text came through garbled when the script was copied in with the wrong encoding. Billboard labels piled up at a distance, and window labels covered the screen up close. Labels now use world-space sizing for signs and fixed screen-space sizing with a short `MaxDistance` for window labels.
+- **Checked by hand on the published game:** leaving and rejoining keeps your coins and windows. The test suite can't simulate a player leaving, so this was checked in person.
 
 ## Run it yourself
 

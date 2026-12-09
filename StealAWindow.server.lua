@@ -3,15 +3,17 @@
 	Put this ONE Script in: ServerScriptService  (start from the Baseplate template)
 
 	How the game works:
-	  * Windows appear in the middle of the map, in WINDOW TOWN
-	  * Grab one (Glass windows are free, fancy ones cost coins)
+	  * Windows appear in 6 rarity areas in the middle of the map, in WINDOW TOWN
+	  * Grab one (the Normal Window is free, rarer ones cost coins)
 	  * Carry it back to YOUR base - every window earns coins every second
 	  * Sneak into other players' bases and STEAL their windows!
-	  * If the owner catches you (gets close) while you carry their window,
-	    it goes back to them
+	  * Hit a thief with your bat and the stolen window goes back to its owner
+	  * Step on your base's LOCK pad to stop stealing for a while
 	  * If you die while carrying a window, you drop it
+	    (a stolen one goes back to its owner)
+	  * Game pass windows are bought in the shop and can't be stolen
 
-	Want to change the game? Edit SETTINGS and WINDOW_TYPES below!
+	Want to change the game? Edit SETTINGS, AREAS, WINDOW_TYPES and GAME_PASSES below!
 ]]
 
 local Players = game:GetService("Players")
